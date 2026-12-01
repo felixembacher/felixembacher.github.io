@@ -1,4 +1,4 @@
 User-agent: *
 Disallow:
 
-Sitemap: https://felixembacher.github.io/sitemap.xml
+Sitemap: https://felixembacher.github.io/research_website/sitemap.xml

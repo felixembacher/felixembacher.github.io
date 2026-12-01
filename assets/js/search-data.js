@@ -7,21 +7,21 @@ ninja.data = [{
     title: "Home",
     section: "Navigation",
     handler: () => {
-      window.location.href = "/";
+      window.location.href = "/research_website/";
     },
   },{id: "nav-publications",
           title: "Publications",
           description: "Check the latest through Google Scholar.",
           section: "Navigation",
           handler: () => {
-            window.location.href = "/publications/";
+            window.location.href = "/research_website/publications/";
           },
         },{id: "nav-projects",
           title: "Projects",
           description: "Engineering demos, system prototypes, internal tooling, and open-source code.",
           section: "Navigation",
           handler: () => {
-            window.location.href = "/projects/";
+            window.location.href = "/research_website/projects/";
           },
         },{id: "news-presented-neural-rendering-for-sensor-adaptation-in-3d-object-detection-at-ieee-iv-2025-in-cluj-napoca-romania",
           title: 'Presented Neural Rendering for Sensor Adaptation in 3D Object Detection at IEEE IV...',
@@ -42,17 +42,17 @@ ninja.data = [{
           title: 'Neural Rendering for Sensor Adaptation',
           description: "Reusing labeled data across vehicle types: neural rendering converts camera data recorded on one carline into the sensor setup of another, so 3D object detectors transfer without new recordings.",
           section: "Projects",handler: () => {
-              window.location.href = "/projects/neural-sensor-adaptation/";
+              window.location.href = "/research_website/projects/neural-sensor-adaptation/";
             },},{id: "projects-scene-mining-search-tool",
           title: 'Scene Mining Search Tool',
           description: "Finding rare, safety-critical objects and driving scenes in large-scale fleet data with vision-language models, and turning them into labeled training data.",
           section: "Projects",handler: () => {
-              window.location.href = "/projects/rare-object-scene-retrieval/";
+              window.location.href = "/research_website/projects/rare-object-scene-retrieval/";
             },},{id: "projects-retrieval-data-loop",
           title: 'Retrieval Data Loop',
           description: "Closing the loop between retrieval and training: a failure of the driving model becomes a text query, matching scenes are retrieved from fleet data, and the model is patched in a targeted way.",
           section: "Projects",handler: () => {
-              window.location.href = "/projects/retrieval-data-loop/";
+              window.location.href = "/research_website/projects/retrieval-data-loop/";
             },},{
       id: 'light-theme',
       title: 'Change theme to light',
