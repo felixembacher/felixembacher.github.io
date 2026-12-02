@@ -23,6 +23,13 @@ ninja.data = [{
           handler: () => {
             window.location.href = "/projects/";
           },
+        },{id: "nav-cv",
+          title: "CV",
+          description: "Education, work experience, publications, technical and AI skills, and social work.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/cv/";
+          },
         },{id: "news-presented-neural-rendering-for-sensor-adaptation-in-3d-object-detection-at-ieee-iv-2025-in-cluj-napoca-romania",
           title: 'Presented Neural Rendering for Sensor Adaptation in 3D Object Detection at IEEE IV...',
           description: "",
