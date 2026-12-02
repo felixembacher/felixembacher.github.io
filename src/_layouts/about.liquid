@@ -1,0 +1,177 @@
+---
+layout: default
+---
+<div class="home-shell">
+  <header class="home-hero" aria-labelledby="home-title">
+    <div class="home-hero__copy">
+      {% if page.hero_eyebrow %}
+        <p class="home-eyebrow">
+          <span class="home-eyebrow__dot" aria-hidden="true"></span>
+          {{ page.hero_eyebrow }}
+        </p>
+      {% endif %}
+
+      <h1 id="home-title" class="home-title">{{ page.hero_title | default: page.title }}</h1>
+      <p class="home-subtitle">{{ page.subtitle }}</p>
+
+      <div class="home-bio">{{ content }}</div>
+    </div>
+
+    <div class="home-hero__visual">
+      <div class="home-network" aria-hidden="true">
+        <svg viewBox="0 0 420 420" role="img">
+          <path class="home-network__line" d="M78 132 L164 86 L282 120 L338 228 L238 322 L110 276 Z"></path>
+          <path class="home-network__line home-network__line--soft" d="M164 86 L238 322 M78 132 L338 228 M282 120 L110 276"></path>
+          <circle class="home-network__node" cx="78" cy="132" r="4"></circle>
+          <circle class="home-network__node home-network__node--delay" cx="164" cy="86" r="5"></circle>
+          <circle class="home-network__node" cx="282" cy="120" r="4"></circle>
+          <circle class="home-network__node home-network__node--delay" cx="338" cy="228" r="5"></circle>
+          <circle class="home-network__node" cx="238" cy="322" r="4"></circle>
+          <circle class="home-network__node home-network__node--delay" cx="110" cy="276" r="5"></circle>
+        </svg>
+      </div>
+
+      {% if page.profile and page.profile.image %}
+        <div class="home-profile-card">
+          {% assign profile_image_path = page.profile.image | prepend: 'assets/img/' %}
+          {%
+            include figure.liquid
+            loading="eager"
+            path=profile_image_path
+            class="home-profile-card__image"
+            sizes="(min-width: 992px) 360px, 82vw"
+            alt=page.hero_title
+            cache_bust=true
+          %}
+        </div>
+      {% endif %}
+    </div>
+  </header>
+
+  <article class="home-flow" aria-label="Homepage content">
+    <div class="home-flow__rail" aria-hidden="true"></div>
+    {% assign step = 0 %}
+
+    {% if page.research_pillars %}
+      {% assign step = step | plus: 1 %}
+      <section class="home-step home-step--focus">
+        <div class="home-step__marker" aria-hidden="true"></div>
+        <div class="home-step__header">
+          <p class="home-step__kicker">0{{ step }} · Research focus</p>
+          <h2>{{ page.focus_heading }}</h2>
+        </div>
+        <div class="home-pillars">
+          {% for pillar in page.research_pillars %}
+            <div class="home-pillar">
+              {% if pillar.icon %}
+                <span
+                  class="home-pillar__icon"
+                  style="--icon: url('{{ pillar.icon | prepend: '/assets/img/icons/' | relative_url }}')"
+                  aria-hidden="true"
+                ></span>
+              {% endif %}
+              <h3>{{ pillar.title }}</h3>
+              <p>{{ pillar.text }}</p>
+            </div>
+          {% endfor %}
+        </div>
+      </section>
+    {% endif %}
+
+    {% if page.interests %}
+      {% assign step = step | plus: 1 %}
+      <section class="home-step home-interests">
+        <div class="home-step__marker" aria-hidden="true"></div>
+        <div class="home-step__header">
+          <p class="home-step__kicker">0{{ step }} · Fields</p>
+          <h2>{{ page.interests_heading | default: 'Research fields' }}</h2>
+        </div>
+        <ul class="home-interests__list">
+          {% for interest in page.interests %}
+            <li class="home-interests__item">{{ interest }}</li>
+          {% endfor %}
+        </ul>
+      </section>
+    {% endif %}
+
+    {% if page.announcements and page.announcements.enabled %}
+      {% assign step = step | plus: 1 %}
+      <section class="home-step home-card">
+        <div class="home-step__marker" aria-hidden="true"></div>
+        <div class="home-card__header">
+          <div>
+            <p class="home-step__kicker">0{{ step }} · Updates</p>
+            <h2><a href="{{ '/news/' | relative_url }}">News</a></h2>
+          </div>
+          <a class="home-card__link" href="{{ '/news/' | relative_url }}">All news</a>
+        </div>
+        {% include news.liquid limit=true %}
+      </section>
+    {% endif %}
+
+    {% if page.selected_papers %}
+      {% assign step = step | plus: 1 %}
+      <section class="home-step home-card home-card--papers">
+        <div class="home-step__marker" aria-hidden="true"></div>
+        <div class="home-card__header">
+          <div>
+            <p class="home-step__kicker">0{{ step }} · Publications</p>
+            <h2><a href="{{ '/publications/' | relative_url }}">Publication highlights</a></h2>
+          </div>
+          <a class="home-card__link" href="{{ '/publications/' | relative_url }}">Full list</a>
+        </div>
+        {% include selected_papers.liquid %}
+      </section>
+    {% endif %}
+
+    {% if page.projects and page.projects.enabled and site.projects.size > 0 %}
+      {% assign step = step | plus: 1 %}
+      <section class="home-step home-card home-card--projects">
+        <div class="home-step__marker" aria-hidden="true"></div>
+        <div class="home-card__header">
+          <div>
+            <p class="home-step__kicker">0{{ step }} · Projects</p>
+            <h2><a href="{{ '/projects/' | relative_url }}">Project highlights</a></h2>
+          </div>
+          <a class="home-card__link" href="{{ '/projects/' | relative_url }}">All projects</a>
+        </div>
+        {% include project_list.liquid limit=page.projects.limit heading='h3' %}
+      </section>
+    {% endif %}
+
+    {% if page.repositories and page.repositories.enabled and site.data.repositories.size > 0 %}
+      {% assign step = step | plus: 1 %}
+      <section class="home-step home-card home-card--repositories">
+        <div class="home-step__marker" aria-hidden="true"></div>
+        <div class="home-card__header">
+          <div>
+            <p class="home-step__kicker">0{{ step }} · Open source</p>
+            <h2><a href="{{ '/projects/' | relative_url }}#code-repositories">Code, datasets and benchmarks</a></h2>
+          </div>
+        </div>
+        {% include repository_list.liquid compact=true %}
+      </section>
+    {% endif %}
+
+    {% if page.social %}
+      {% assign step = step | plus: 1 %}
+      <section class="home-step home-card home-contact">
+        <div class="home-step__marker" aria-hidden="true"></div>
+        <div class="home-card__header">
+          <div>
+            <p class="home-step__kicker">0{{ step }} · Contact</p>
+            <h2>{{ page.contact_heading | default: 'Open to research conversations and collaborations.' }}</h2>
+          </div>
+        </div>
+        <div class="social">
+          <div class="contact-icons">{% include social.liquid %}</div>
+          <div class="contact-note">{{ site.contact_note }}</div>
+        </div>
+      </section>
+    {% endif %}
+  </article>
+
+  {% if site.newsletter and site.newsletter.enabled and site.footer_fixed %}
+    {% include newsletter.liquid center=true %}
+  {% endif %}
+</div>

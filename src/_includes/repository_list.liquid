@@ -1,0 +1,87 @@
+{% comment %}
+  The code repositories section closing /projects/. Cards are plain markup in the
+  site's own palette, filled from _data/repositories.yml; only the star, fork, download and like
+  counts are live, written into the [data-repo-stat] and [data-hf-stat] slots by
+  assets/js/repository-stats.js. The slots stay hidden until a count arrives, so
+  a failed request leaves a complete card rather than an empty number.
+{% endcomment %}
+
+{% if site.data.repositories.size > 0 %}
+  <section class="repo-section{% if include.compact %} repo-section--compact{% endif %}"{% unless include.compact %} aria-labelledby="code-repositories"{% endunless %}>
+    {% unless include.compact %}
+      <header class="repo-section__header">
+        <p class="repo-section__kicker">Open source</p>
+        <h2 id="code-repositories" class="repo-section__title">Code, datasets and benchmarks</h2>
+      </header>
+    {% endunless %}
+
+    <div class="repo-grid">
+      {% for item in site.data.repositories %}
+        {% if item.url %}
+          {% assign card_href = item.url %}
+          {% assign card_owner = item.owner %}
+          {% assign card_name = item.name %}
+        {% else %}
+          {% assign parts = item.repo | split: '/' %}
+          {% assign card_href = 'https://github.com/' | append: item.repo %}
+          {% assign card_owner = parts[0] %}
+          {% assign card_name = parts[1] %}
+        {% endif %}
+        <a class="repo-card" href="{{ card_href }}"{% if item.repo %} data-repo="{{ item.repo }}"{% endif %}{% if item.hf %} data-hf="{{ item.hf }}"{% endif %}>
+          <div class="repo-card__kicker">
+            {% if item.paper %}
+              <span class="repo-card__paper">{{ item.paper }}</span>
+            {% endif %}
+            <i class="{{ item.icon | default: 'fa-brands fa-github' }} repo-card__mark" aria-hidden="true"></i>
+          </div>
+
+          <h3 class="repo-card__name">
+            <span class="repo-card__owner">{{ card_owner }} /</span>
+            {{ card_name }}
+          </h3>
+
+          {% if item.description %}
+            <p class="repo-card__description">{{ item.description }}</p>
+          {% endif %}
+
+          <p class="repo-card__meta">
+            {% if item.language %}
+              <span class="repo-card__language">{{ item.language }}</span>
+            {% endif %}
+            {% if item.label %}
+              <span class="repo-card__language">{{ item.label }}</span>
+            {% endif %}
+            {% if item.repo %}
+            <span class="repo-card__stat" data-repo-stat="stargazers_count"{% unless item.stars %} hidden{% endunless %}>
+              <i class="fa-regular fa-star" aria-hidden="true"></i>
+              <span class="repo-card__count">{{ item.stars }}</span>
+              <span class="sr-only">stars</span>
+            </span>
+            <span class="repo-card__stat" data-repo-stat="forks_count"{% unless item.forks %} hidden{% endunless %}>
+              <i class="fa-solid fa-code-fork" aria-hidden="true"></i>
+              <span class="repo-card__count">{{ item.forks }}</span>
+              <span class="sr-only">forks</span>
+            </span>
+            {% endif %}
+            {% if item.hf %}
+            {% if item.hf contains 'datasets/' %}
+            <span class="repo-card__stat" data-hf-stat="downloadsAllTime"{% unless item.downloads %} hidden{% endunless %}>
+              <i class="fa-solid fa-download" aria-hidden="true"></i>
+              <span class="repo-card__count">{{ item.downloads }}</span>
+              <span class="sr-only">downloads</span>
+            </span>
+            {% endif %}
+            <span class="repo-card__stat" data-hf-stat="likes"{% unless item.likes %} hidden{% endunless %}>
+              <i class="fa-regular fa-heart" aria-hidden="true"></i>
+              <span class="repo-card__count">{{ item.likes }}</span>
+              <span class="sr-only">likes</span>
+            </span>
+            {% endif %}
+          </p>
+        </a>
+      {% endfor %}
+    </div>
+  </section>
+
+  <script defer src="{{ '/assets/js/repository-stats.js' | relative_url | bust_file_cache }}" type="text/javascript"></script>
+{% endif %}

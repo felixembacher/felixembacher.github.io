@@ -1,0 +1,188 @@
+- title: General Information
+  type: map
+  contents:
+    - name: Full Name
+      value: Felix Embacher
+    - name: Location
+      value: Stuttgart area, Germany
+    - name: Homepage
+      value: felixembacher.github.io
+    - name: LinkedIn
+      value: linkedin.com/in/felix-embacher-03014922a
+    - name: Languages
+      value: German (native), English (fluent), French (intermediate), Spanish (basic)
+
+- title: Education
+  type: time_table
+  contents:
+    - title: Ph.D. Candidate in Computer Vision
+      institution: Esslingen University of Applied Sciences, Germany
+      year: 2023 - Present
+      description:
+        - "Advisors: Jonas Uhrig and Markus Enzweiler"
+        - "Topic: Semi-Supervised Learning for Data-Efficient Training Pipelines"
+    - title: M.Sc. in Electrical Engineering and Information Technology
+      institution: University of Stuttgart, Germany
+      year: 2020 - 2023
+      description:
+        - "Modules: Deep Learning, Detection and Pattern Recognition, Deep Learning Coding Lab (Diabetic Retinopathy Detection, Human Activity Recognition), Digital Image Processing (Computer Vision)"
+        - "Master thesis: Panoptic Segmentation with Value Iteration Networks (Mercedes-Benz AG)"
+    - title: B.Sc. in Electrical Engineering
+      institution: University of Ulm, Germany
+      year: 2016 - 2020
+      description:
+        - "Bachelor thesis: Code-Multiplexing for MIMO-OFDM Radars, Institute of Microwave Engineering"
+        - 'Second author paper: <a href="https://ieeexplore.ieee.org/abstract/document/9405459" target="_blank" rel="noopener">Coded OFDM Waveforms for MIMO Radars</a> (IEEE T-VT 2021)'
+
+- title: Work Experience
+  type: time_table
+  contents:
+    - title: Ph.D. Candidate, Computer Vision
+      institution: Mercedes-Benz AG, Germany
+      department: R&D Perception & Maps
+      year: 2023 - Present
+      description:
+        - "Data-centric perception for autonomous driving: rare-scene retrieval in fleet data, data-efficient training for end-to-end driving models, and data reuse across vehicle platforms."
+        - 'Retrieval data loop (<a href="/projects/retrieval-data-loop/">project page</a>): closed loop from rare-scene retrieval in fleet data to targeted training of end-to-end driving models.'
+        - 'SearchAD (<a href="/publications/#Embacher_2026_CVPR">CVPR 2026</a>): benchmark of retrieval methods that find rare, safety-critical scenes within seconds using text or image queries, enabling efficient fleet data curation.'
+        - 'Led a large-scale labeling project (513k annotated boxes on 423k images, 90 rare classes) end to end: supplier selection and negotiation, procurement, and semi-automated quality control.'
+        - 'Scene mining search tool (<a href="/projects/rare-object-scene-retrieval/">project page</a>): vision-language search that finds rare scenes in 105,830 full-HD images in about 1.5 seconds; now integrated into the Databricks platform and used by in-house developers.'
+        - 'Neural rendering for sensor adaptation (<a href="/publications/#Embacher_2025_IV">IEEE IV 2025</a>): converts existing datasets to new vehicle camera setups without new data collection, improving 3D detection from 17.3% to 44.8% mAP.'
+        - "Student coordination: interviewed candidates and supervised interns and master's thesis students."
+    - title: Internship and Master Thesis, Computer Vision
+      institution: Mercedes-Benz AG, Germany
+      department: R&D Perception & Maps
+      year: 2022 - 2023
+      description:
+        - "Master thesis: Panoptic Segmentation with Value Iteration Networks"
+        - "Panoptic segmentation with reinforcement learning and deep learning algorithms, literature research, and implementation of new loss architectures for the camera-based instance segmentation task of autonomous vehicles."
+        - "Programming languages: Python, PyTorch"
+    - title: Internship and Research Thesis Student, Radar Signal Processing
+      institution: Robert Bosch GmbH, Germany
+      department: Cross-Domain Computing Solutions
+      year: 2021 - 2022
+      description:
+        - "Research thesis: Multi-target Angle Estimation for Imaging Radar"
+        - "Implementation and evaluation of high-resolution radar angle estimation algorithms, development of digital signal processing for radar prototypes, and general software development support in the team."
+        - "Programming languages: MATLAB, Python"
+    - title: Assistant Scientist, Radar Signal Processing
+      institution: University of Ulm, Germany
+      department: Institute of Microwave Engineering
+      year: 2020
+      description:
+        - "Implementation and investigation of code multiplexing methods for MIMO-OFDM radars (orthogonal frequency division multiplexing)."
+        - "Development of novel radar signal waveforms and MATLAB simulation scripts."
+        - "Measurements in the measurement chamber on a prototype OFDM radar."
+        - "Programming languages: MATLAB"
+        - 'Second author paper: <a href="https://ieeexplore.ieee.org/abstract/document/9405459" target="_blank" rel="noopener">Coded OFDM Waveforms for MIMO Radars</a> (IEEE T-VT 2021)'
+    - title: Carolo-Cup Team (International University Competition)
+      institution: University of Ulm, Germany
+      year: 2019 - 2020
+      description:
+        - "Contribution to the team that developed a miniature self-driving vehicle, implemented primarily in C++."
+        - "Implementation of the tracking module for all detected objects and scenes using a Kalman filter."
+
+- title: Publications
+  type: list
+  contents:
+    - '<strong>SearchAD: Large-Scale Rare Image Retrieval Dataset for Autonomous Driving.</strong> Felix Embacher, Jonas Uhrig, Marius Cordts, Markus Enzweiler. <em>IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR), 2026.</em>'
+    - '<strong>Neural Rendering for Sensor Adaptation in 3D Object Detection.</strong> Felix Embacher, David Holtz, Jonas Uhrig, Marius Cordts, Markus Enzweiler. <em>IEEE Intelligent Vehicles Symposium (IV), 2025.</em>'
+    - '<strong>Coded OFDM Waveforms for MIMO Radars.</strong> Christina Knill, Felix Embacher, Benedikt Schweizer, Simon Stephany, Christian Waldschmidt. <em>IEEE Transactions on Vehicular Technology, 2021.</em>'
+
+- title: Technical Skills
+  type: list_groups
+  contents:
+    - category: Programming and ML Frameworks
+      icon: fas fa-code
+      items:
+        - Python
+        - PyTorch
+        - TensorFlow / Keras
+        - OpenMMLab
+        - MATLAB
+        - C++
+        - C
+        - CUDA
+        - Java
+        - VHDL
+        - SQL
+        - Data Analysis
+        - Software Development
+        - Open Source Development
+        - Bash
+    - category: Systems and ML Tools
+      icon: fas fa-laptop
+      items:
+        - Linux
+        - Git
+        - Continuous Integration (CI)
+        - MLOps / DevOps
+        - Docker
+        - Local GPU Server
+        - Kubernetes Cluster
+        - Distributed Training
+        - Flyte Workflows
+        - Weights & Biases
+        - MLflow
+        - Hugging Face
+        - Cloud Computing
+        - Azure
+        - Google Cloud Platform (GCP)
+        - CARLA
+        - ADTF
+        - ROS
+        - LaTeX
+        - Windows
+        - MS Office
+    - category: Research&nbsp;Areas
+      icon: fas fa-brain
+      items:
+        - Autonomous Vehicles
+        - Computer Vision
+        - Machine Learning
+        - Vision Transformers
+        - Vision-Language Models
+        - Language-Image Pretraining
+        - Image and Scene Retrieval
+        - Neural Rendering
+        - 3D Object Detection
+        - BEV Perception
+        - Panoptic Segmentation
+        - Reinforcement Learning with Value Iteration Networks
+        - Radar Signal Processing
+        - MIMO OFDM Radar
+        - Neural Radiance Fields (NeRFs)
+        - Multimodal Embedding Models
+        - Contrastive Learning
+    - category: AI Tools
+      icon: fas fa-robot
+      items:
+        - Claude Code
+        - GitHub Copilot
+        - Claude Sonnet and Opus
+        - Agent Skills
+        - GPU Training Workflow Automation
+        - Experiment Planning
+        - Research Agent
+    - category: Management and Soft Skills
+      icon: fas fa-people-group
+      items:
+        - Supplier Management
+        - Procurement and Negotiation
+        - Project Organization
+        - Scrum
+        - Project Ownership
+        - Conducting Job Interviews
+        - Student Supervision and Mentoring
+        - Cross-functional Collaboration
+        - Scientific Writing and Presentation
+
+- title: Social Work
+  type: time_table
+  contents:
+    - title: Association of Christian Scouts
+      institution: '<a href="https://www.vcp-senden.de/" target="_blank" rel="noopener">VCP Senden</a>, voluntary work'
+      year: 2013 - Present
+      description:
+        - "Member of the leadership team since 2025."
+        - "Organization of leisure activities with children and teenagers."

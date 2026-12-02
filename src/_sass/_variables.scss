@@ -1,0 +1,65 @@
+/*******************************************************************************
+ * Variables used throughout the theme.
+ * To adjust anything, simply edit the variables below and rebuild the theme.
+ ******************************************************************************/
+
+@use "sass:color";
+
+// Compatibility color aliases are mapped into the personal palette.
+$red-color: #b89278 !default;
+$red-color-dark: #ece6de !default;
+$orange-color: #b89278 !default;
+$blue-color: #b89278 !default;
+$blue-color-dark: #ece6de !default;
+$cyan-color: #b89278 !default;
+$light-cyan-color: color.adjust($cyan-color, $lightness: 15%);
+$green-color: #b89278 !default;
+$green-color-lime: #b89278 !default;
+$green-color-dark: #ece6de !default;
+$green-color-light: #bdb0a6 !default;
+$green-color-bright: #b89278 !default;
+$purple-color: #b89278 !default;
+$light-purple-color: color.adjust($purple-color, $lightness: 20%);
+$pink-color: #b89278 !default;
+$pink-color-light: #bdb0a6 !default;
+$yellow-color: #b89278 !default;
+
+// Personal site palette.
+$sage-primary: #b89278;
+$sage-primary-light: #bdb0a6;
+$sage-secondary: #b89278;
+$sage-warm: #100d0b;
+$sage-accent: #8f8177;
+$dark-deep: #080706;
+$dark-card: #15110e;
+$dark-secondary: #b89278;
+$dark-secondary-base: #2a241f;
+$dark-text: #ece6de;
+$dark-text-light: #bdb0a6;
+
+$grey-color: #6b6b6b !default;
+$grey-color-light: color.adjust($grey-color, $lightness: 40%);
+$grey-color-dark: #ece6de;
+$grey-900: #8f8177;
+
+$white-color: #ece6de !default;
+$black-color: #080706 !default;
+
+// Theme colors
+
+$code-bg-color-light: rgba($sage-primary-light, 0.1);
+$code-bg-color-dark: rgba(#1d1713, 0.92) !default;
+
+// Font awesome location
+$fa-font-path: "../webfonts";
+
+// Tabler icons location
+$ti-font-path: "../fonts";
+
+// Back To Top button config
+$back-to-top-z-index: 10;
+$back-to-top-bottom: 30px;
+$back-to-top-right: 30px;
+$back-to-top-diameter: 40px;
+$back-to-top-height: $back-to-top-diameter;
+$back-to-top-width: $back-to-top-diameter;

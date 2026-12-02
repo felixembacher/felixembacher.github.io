@@ -1,0 +1,139 @@
+/*******************************************************************************
+ * Themes
+ ******************************************************************************/
+
+@use "sass:color";
+
+:root {
+  color-scheme: dark;
+  --global-bg-color: #{$dark-deep};
+  --global-code-bg-color: #{rgba($dark-card, 0.55)};
+  --global-text-color: #{$dark-text};
+  --global-text-color-light: #{$dark-text-light};
+  --global-theme-color: #{$dark-secondary};
+  --global-secondary-color: #{$dark-secondary-base};
+  --global-hover-color: #{$dark-text};
+  --global-hover-text-color: #{$dark-deep};
+  --global-footer-bg-color: #{$dark-deep};
+  --global-footer-text-color: #{$dark-text};
+  --global-footer-link-color: #{$dark-text};
+  --global-distill-app-color: #{$dark-text-light};
+  --global-divider-color: #{$dark-secondary-base};
+  --global-card-bg-color: #{$dark-card};
+  --global-highlight-color: #{$dark-secondary};
+  --global-back-to-top-bg-color: #{rgba($dark-card, 0.86)};
+  --global-back-to-top-text-color: #{$dark-text};
+  --global-newsletter-bg-color: #{$dark-card};
+  --global-newsletter-text-color: #{$dark-text};
+  --site-content-width: 1080px;
+
+  --global-shadow-sm: none;
+  --global-shadow-md: none;
+  --global-shadow-lg: none;
+  --global-section-bg: #{rgba($dark-card, 0.28)};
+  --global-card-border: #{$dark-secondary-base};
+  --global-accent-bg: #{rgba($dark-secondary, 0.12)};
+  --global-divider-gradient: linear-gradient(to right, #{rgba($dark-secondary, 0.55)}, #{rgba($dark-text, 0.12)}, transparent);
+  --global-glow-color: #{rgba($dark-secondary, 0.12)};
+  --global-gradient-start: #{$dark-secondary};
+  --global-gradient-end: #{$dark-text};
+  --font-size-kicker: 0.75rem;
+  --font-size-small: 0.82rem;
+  --font-size-meta: 0.86rem;
+  --font-size-body: 0.98rem;
+  --font-size-lead: 1.08rem;
+  --font-size-section-title: clamp(1.8rem, 3.6vw, 2.7rem);
+  --font-size-page-title: clamp(3rem, 7vw, 5.2rem);
+
+  --global-tip-block: #{$dark-secondary};
+  --global-tip-block-bg: #{rgba($dark-card, 0.5)};
+  --global-tip-block-text: #{$dark-text};
+  --global-tip-block-title: #{$dark-secondary};
+  --global-warning-block: #{$dark-secondary};
+  --global-warning-block-bg: #{rgba($dark-card, 0.5)};
+  --global-warning-block-text: #{$dark-text};
+  --global-warning-block-title: #{$dark-secondary};
+  --global-danger-block: #{$dark-secondary};
+  --global-danger-block-bg: #{rgba($dark-card, 0.5)};
+  --global-danger-block-text: #{$dark-text};
+  --global-danger-block-title: #{$dark-secondary};
+
+  .only-light {
+    display: none;
+  }
+
+  .only-dark {
+    display: block;
+  }
+
+  #back-to-top {
+    color: var(--global-back-to-top-text-color);
+    background: var(--global-back-to-top-bg-color);
+    bottom: $back-to-top-bottom;
+    right: $back-to-top-right;
+    height: $back-to-top-height;
+    width: $back-to-top-width;
+    z-index: $back-to-top-z-index;
+  }
+}
+
+html[data-theme="light"] {
+  color-scheme: dark;
+  --global-bg-color: #{$dark-deep};
+  --global-code-bg-color: #{rgba($dark-card, 0.55)};
+  --global-text-color: #{$dark-text};
+  --global-text-color-light: #{$dark-text-light};
+  --global-theme-color: #{$dark-secondary};
+  --global-secondary-color: #{$dark-secondary-base};
+  --global-hover-color: #{$dark-text};
+  --global-hover-text-color: #{$dark-deep};
+  --global-footer-bg-color: #{$dark-deep};
+  --global-footer-text-color: #{$dark-text};
+  --global-footer-link-color: #{$dark-text};
+  --global-distill-app-color: #{$dark-text-light};
+  --global-divider-color: #{$dark-secondary-base};
+  --global-card-bg-color: #{$dark-card};
+  --global-highlight-color: #{$dark-secondary};
+  --global-back-to-top-bg-color: #{rgba($dark-card, 0.86)};
+  --global-back-to-top-text-color: #{$dark-text};
+  --global-newsletter-bg-color: #{$dark-card};
+  --global-newsletter-text-color: #{$dark-text};
+  --global-shadow-sm: none;
+  --global-shadow-md: none;
+  --global-shadow-lg: none;
+  --global-section-bg: #{rgba($dark-card, 0.28)};
+  --global-card-border: #{$dark-secondary-base};
+  --global-accent-bg: #{rgba($dark-secondary, 0.12)};
+  --global-divider-gradient: linear-gradient(to right, #{rgba($dark-secondary, 0.55)}, #{rgba($dark-text, 0.12)}, transparent);
+  --global-glow-color: #{rgba($dark-secondary, 0.12)};
+  --global-gradient-start: #{$dark-secondary};
+  --global-gradient-end: #{$dark-text};
+
+  --global-tip-block: #{$dark-secondary};
+  --global-tip-block-bg: #{rgba($dark-card, 0.5)};
+  --global-tip-block-text: #{$dark-text};
+  --global-tip-block-title: #{$dark-secondary};
+  --global-warning-block: #{$dark-secondary};
+  --global-warning-block-bg: #{rgba($dark-card, 0.5)};
+  --global-warning-block-text: #{$dark-text};
+  --global-warning-block-title: #{$dark-secondary};
+  --global-danger-block: #{$dark-secondary};
+  --global-danger-block-bg: #{rgba($dark-card, 0.5)};
+  --global-danger-block-text: #{$dark-text};
+  --global-danger-block-title: #{$dark-secondary};
+
+  .only-light {
+    display: block;
+  }
+
+  .only-dark {
+    display: none;
+  }
+}
+
+html[data-theme-setting="dark"] {
+  #back-to-top {
+    color: var(--global-back-to-top-text-color);
+    background: var(--global-back-to-top-bg-color);
+  }
+}

@@ -1,0 +1,126 @@
+/******************************************************************************
+ * Content
+ ******************************************************************************/
+
+body {
+  padding-bottom: 70px;
+  color: var(--global-text-color);
+  background-color: var(--global-bg-color);
+  overflow-x: hidden; // prevent horizontal scroll from orbs or floated elements
+  background-image: radial-gradient(ellipse 80% 40% at 15% 10%, var(--global-glow-color) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 30% at 85% 85%, var(--global-glow-color) 0%, transparent 60%);
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    scroll-margin-top: 66px;
+  }
+}
+
+body.fixed-top-nav {
+  // Add some padding for the nav-bar.
+  padding-top: 56px;
+}
+
+body.sticky-bottom-footer {
+  // Remove padding below footer.
+  padding-bottom: 0;
+}
+
+.container {
+  max-width: $max-content-width;
+}
+
+// Ambient gradient orbs — creates depth behind content
+.post {
+  position: relative;
+
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    z-index: -1;
+    pointer-events: none;
+    filter: blur(80px);
+  }
+
+  &::before {
+    top: -5%;
+    right: -15%;
+    width: 45vw;
+    height: 45vw;
+    max-width: 500px;
+    max-height: 500px;
+    background: radial-gradient(circle, var(--global-glow-color) 0%, transparent 70%);
+    animation: drift-slow 25s ease-in-out infinite alternate;
+  }
+
+  &::after {
+    bottom: 20%;
+    left: -15%;
+    width: 35vw;
+    height: 35vw;
+    max-width: 400px;
+    max-height: 400px;
+    background: radial-gradient(circle, var(--global-glow-color) 0%, transparent 70%);
+    animation: drift-slow 20s ease-in-out infinite alternate-reverse;
+  }
+}
+
+@keyframes drift-slow {
+  0% {
+    transform: translate(0, 0);
+  }
+  100% {
+    transform: translate(3vw, 2vh);
+  }
+}
+
+// Profile — flat, no shadow
+// On mobile (< 576px) let the image be full width with no height constraint
+// so it doesn't overflow or cause horizontal scroll.
+// On desktop the float-right kicks in via _base.scss and the image is 30% wide.
+.profile {
+  img {
+    width: 100%;
+    display: block;
+    box-shadow: none !important;
+  }
+}
+
+@media (min-width: 576px) {
+  .profile img {
+    max-height: 280px;
+    object-fit: cover;
+    object-position: center top;
+  }
+}
+
+/******************************************************************************
+ * Publications
+ ******************************************************************************/
+
+// Publication rows — flat, no transform/shadow
+.publications {
+  ol.bibliography {
+    li {
+      padding: 0.75rem 0.25rem;
+      border-radius: 0;
+      transition: background-color 0.15s ease;
+
+      &:hover {
+        background-color: var(--global-accent-bg);
+      }
+    }
+  }
+}
+
+/*****************************************************************************
+* Projects
+*****************************************************************************/
+
+// TODO: redefine projects layout.

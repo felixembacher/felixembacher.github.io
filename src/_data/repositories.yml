@@ -1,0 +1,52 @@
+# Code, datasets and benchmarks listed at the bottom of /projects/, in display order.
+#
+# repo         owner/name on GitHub; the card links to https://github.com/<repo>
+# paper        the publication the code belongs to, shown as the card's label
+# description  one sentence
+# language     primary language as GitHub reports it; omit when GitHub has none
+# stars, forks (GitHub), downloads, likes (Hugging Face): counts shown until the live numbers arrive
+# hf           Hugging Face path, e.g. datasets/<owner>/<name> or spaces/<owner>/<name>
+#
+# Dataset or benchmark cards use url, owner, name, icon (Font Awesome classes) and label
+# instead of repo.
+#
+# Example:
+# - repo: felixembacher/SearchAD
+#   paper: CVPR 2026
+#   description: Official code for SearchAD.
+#   language: Python
+
+- repo: iis-esslingen/searchad_devkit
+  paper: CVPR 2026
+  description: Official devkit of the SearchAD dataset.
+  language: Python
+  stars: 12
+  forks: 2
+
+- url: https://huggingface.co/datasets/iis-esslingen/SearchAD
+  owner: iis-esslingen
+  name: SearchAD
+  paper: CVPR 2026
+  icon: fa-solid fa-database
+  label: Dataset
+  description: The SearchAD dataset on Hugging Face, with over 423k images and 513k bounding boxes for 90 rare classes.
+  hf: datasets/iis-esslingen/SearchAD
+  downloads: 352
+  likes: 6
+
+- url: https://huggingface.co/spaces/SearchADBenchmark/SearchADLargeScaleRareImageRetrievalDatasetforAutonomousDriving
+  owner: SearchADBenchmark
+  name: SearchAD benchmark
+  paper: CVPR 2026
+  icon: fa-solid fa-trophy
+  label: Benchmark
+  description: The competition website for rare image retrieval in autonomous driving, evaluated on the held-out SearchAD test set.
+  hf: spaces/SearchADBenchmark/SearchADLargeScaleRareImageRetrievalDatasetforAutonomousDriving
+  likes: 1
+
+- repo: iis-esslingen/camshift
+  paper: IV 2025
+  description: Official repository of the CamShift dataset and the Sensor Adaptation Benchmark.
+  language: Python
+  stars: 1
+  forks: 1
